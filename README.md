@@ -1,629 +1,373 @@
-\# AI Interviewer
+# VivaLens - AI-Powered Interview Preparation Platform
 
+**Practice smarter. Perform better. See beyond answers.**
 
+VivaLens is an AI-powered interview preparation platform that helps developers prepare for technical interviews through adaptive questioning, coding challenges, speech-based responses, and AI-driven evaluation.
 
-An AI-powered interview preparation platform that conducts adaptive technical interviews, evaluates candidate responses, and provides feedback. It also supports knowledge-based interviews using uploaded PDF documents and Retrieval-Augmented Generation (RAG).
+It also supports knowledge-based interviews using uploaded PDF documents and Retrieval-Augmented Generation (RAG), allowing candidates to practice questions grounded in their own study material.
 
+**Live Demo:** [VivaLens](https://ai-interviewer-one-alpha.vercel.app/)
 
+---
 
-\## Features
+## Key Features
 
+### 1. Interview Preparation
+- **General Interviews:** Generate technical interview questions based on selected interview configurations.
+- **Adaptive Interviews:** Receive dynamic follow-up questions based on previous responses.
+- **Coding Interviews:** Solve programming questions using an integrated Monaco code editor.
+- **Knowledge-Based Interviews:** Upload PDF documents and practice questions generated from their content.
 
+### 2. AI-Powered Evaluation
+- Evaluate technical and conceptual answers.
+- Generate scores and detailed feedback.
+- Identify strengths and areas for improvement.
+- Support coding-answer evaluation.
 
-\- \*\*User Authentication:\*\* Register, log in, and authenticate using JWT and Google OAuth.
+### 3. Speech-Based Interviews
+- Submit audio responses.
+- Convert speech into text using Whisper.
+- Support oral interview evaluation.
 
-\- \*\*General Interviews:\*\* Generate technical interview questions based on the selected interview configuration.
+### 4. Personalized Feedback
+- Review completed interview sessions.
+- Analyze scores and AI-generated feedback.
+- Identify areas that need improvement.
 
-\- \*\*Coding Interviews:\*\* Answer coding questions using an integrated Monaco code editor.
+### 5. Authentication and Real-Time Communication
+- JWT-based authentication.
+- Google OAuth integration.
+- Real-time interview session updates using Socket.IO.
 
-\- \*\*AI Evaluation:\*\* Evaluate submitted answers and provide scores, feedback, strengths, and areas for improvement.
+---
 
-\- \*\*Adaptive Interviews:\*\* Generate follow-up questions based on previous responses.
+## System Architecture
 
-\- \*\*Knowledge-Based Interviews:\*\* Upload PDF documents and generate questions grounded in their content using RAG.
+VivaLens consists of three main services:
 
-\- \*\*Speech Transcription:\*\* Transcribe audio responses using OpenAI Whisper.
-
-\- \*\*Real-Time Updates:\*\* Use Socket.IO for interview session updates.
-
-\- \*\*Interview Review:\*\* Review completed interviews, scores, and AI-generated feedback.
-
-
-
-\## Architecture
-
-
-
-The application consists of three services:
-
-
-
-| Service | Technology | Default Port |
-
+| Service | Technologies | Default Port |
 |---|---|---:|
-
 | Frontend | React, Vite, Redux Toolkit | 5173 |
-
 | Backend | Node.js, Express, MongoDB, Socket.IO | 5000 |
-
 | AI Service | Python, FastAPI, LangChain, Ollama | 8000 |
 
+### Architecture Diagram
 
+```mermaid
+flowchart TD
+    A[User] --> B[React Frontend]
+    B --> C[Node.js / Express Backend]
+    C --> D[(MongoDB)]
+    C --> E[FastAPI AI Service]
+    E --> F[LangChain]
+    F --> G[Ollama LLM]
+    F --> H[ChromaDB Vector Store]
+    E --> I[Whisper Audio Transcription]
+    C --> J[Socket.IO]
+    J --> B
+```
 
-\### Request flow
+### Request Flow
 
+1. The React frontend communicates with the Express backend.
+2. The backend manages authentication, interview sessions, and database operations.
+3. The backend communicates with the FastAPI AI service.
+4. The AI service handles question generation, evaluation, transcription, and RAG operations.
+5. LangChain integrates the language model and vector database.
+6. Socket.IO provides real-time session updates to the frontend.
 
+---
 
-1\. The React frontend communicates with the Express backend.
+## Technology Stack
 
-2\. The backend handles authentication, interview sessions, and database operations.
+**Frontend**
+- React 19
+- Vite
+- Redux Toolkit
+- React Router
+- Tailwind CSS
+- Monaco Editor
+- Chart.js
+- Socket.IO Client
 
-3\. The backend communicates with the FastAPI AI service for question generation, evaluation, transcription, and RAG operations.
+**Backend**
+- Node.js
+- Express 5
+- MongoDB
+- Mongoose
+- JWT Authentication
+- Google OAuth
+- Socket.IO
 
-4\. The AI service uses Ollama for local language-model inference and ChromaDB for vector storage.
+**AI Service**
+- Python
+- FastAPI
+- LangChain
+- LangChain Chroma
+- LangChain Ollama
+- ChromaDB
+- Ollama
+- Whisper
+- PyPDF
 
-5\. Socket.IO sends real-time session updates to the frontend.
+---
 
+## RAG-Based Knowledge Interviews
 
+VivaLens uses Retrieval-Augmented Generation (RAG) to generate interview questions grounded in uploaded PDF documents.
 
-\## Technology Stack
+### Workflow
 
+1. The user uploads a PDF document.
+2. The AI service extracts text from the document.
+3. Extracted text is divided into smaller chunks.
+4. LangChain generates embeddings using `nomic-embed-text`.
+5. ChromaDB stores document embeddings and metadata.
+6. Relevant chunks are retrieved during question generation and evaluation.
+7. Ollama uses the retrieved context to generate grounded responses.
 
+### RAG Configuration
 
-\*\*Frontend\*\*
+| Parameter | Configuration |
+|---|---|
+| Embedding Model | `nomic-embed-text` |
+| Language Model | `qwen2.5:3b` |
+| Chunk Size | 1000 |
+| Chunk Overlap | 150 |
+| Vector Database | ChromaDB |
 
-\- React 19
+---
 
-\- Vite
+## Getting Started
 
-\- Redux Toolkit
-
-\- React Router
-
-\- Tailwind CSS
-
-\- Monaco Editor
-
-\- Chart.js
-
-\- Socket.IO Client
-
-
-
-\*\*Backend\*\*
-
-\- Node.js
-
-\- Express 5
-
-\- MongoDB and Mongoose
-
-\- JWT Authentication
-
-\- Google OAuth
-
-\- Socket.IO
-
-
-
-\*\*AI Service\*\*
-
-\- Python
-
-\- FastAPI
-
-\- LangChain
-
-\- LangChain Chroma
-
-\- LangChain Ollama
-
-\- ChromaDB
-
-\- Ollama
-
-\- Whisper
-
-\- PyPDF
-
-
-
-\## Prerequisites
-
-
+### Prerequisites
 
 Install the following before running the application:
 
+- Node.js and npm
+- Python
+- MongoDB Atlas account or local MongoDB instance
+- Ollama
+- FFmpeg
+- Git
 
-
-\- Node.js and npm (use a version compatible with the installed Vite release).
-
-\- Python.
-
-\- MongoDB Atlas account or an accessible MongoDB instance.
-
-\- Ollama.
-
-\- FFmpeg (required for audio processing).
-
-\- Git.
-
-
-
-\## Installation and Setup
-
-
-
-Clone the repository:
-
-
+### 1. Clone the Repository
 
 ```powershell
-
 git clone https://github.com/fulluhere/AI-interviewer.git
-
 cd AI-interviewer
-
 ```
 
-
-
-\### 1. Backend Setup
-
-
-
-Open a terminal in the project root:
-
-
+### 2. Backend Setup
 
 ```powershell
-
 cd backend
-
 npm install
-
 ```
 
-
-
-Create a `.env` file inside the `backend` directory using `.env.example` as a reference.
-
-
-
-Configure the following variables:
-
-
+Create a `.env` file inside the `backend` directory.
 
 ```env
-
-MONGO\_URI=your\_mongodb\_connection\_string
-
+MONGO_URI=your_mongodb_connection_string
 PORT=5000
-
-NODE\_ENV=development
-
-JWT\_SECRET=your\_secure\_jwt\_secret
-
-GOOGLE\_CLIENT\_ID=your\_google\_oauth\_client\_id
-
-AI\_SERVICE\_API\_KEY=your\_shared\_ai\_service\_key
-
+NODE_ENV=development
+JWT_SECRET=your_secure_jwt_secret
+GOOGLE_CLIENT_ID=your_google_oauth_client_id
+AI_SERVICE_API_KEY=your_shared_ai_service_key
 ```
-
-
 
 Start the backend:
 
-
-
 ```powershell
-
 npm run dev
-
 ```
 
-
-
-The backend runs at:
-
-
+Backend URL:
 
 `http://localhost:5000`
 
+### 3. AI Service Setup
 
-
-\### 2. AI Service Setup
-
-
-
-Open another terminal:
-
-
+Open another terminal from the project root:
 
 ```powershell
-
 cd ai-service
-
 python -m venv venv
-
-.\\venv\\Scripts\\Activate.ps1
-
+.\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-
 ```
 
-
-
-Create an `.env` file inside `ai-service`:
-
-
+Create a `.env` file inside `ai-service`:
 
 ```env
-
-AI\_SERVICE\_PORT=8000
-
-OLLAMA\_MODEL\_NAME=qwen2.5:3b
-
-AI\_SERVICE\_API\_KEY=your\_shared\_ai\_service\_key
-
+AI_SERVICE_PORT=8000
+OLLAMA_MODEL_NAME=qwen2.5:3b
+AI_SERVICE_API_KEY=your_shared_ai_service_key
 ```
 
+Use the same `AI_SERVICE_API_KEY` in both the backend and AI service.
 
-
-Use the same `AI\_SERVICE\_API\_KEY` value in the backend and AI service.
-
-
-
-Install and start Ollama, then download the required models:
-
-
+Download the required Ollama models:
 
 ```powershell
-
 ollama pull qwen2.5:3b
-
 ollama pull nomic-embed-text
-
 ```
 
+Make sure Ollama is running.
 
-
-Make sure the Ollama service is running.
-
-
-
-Install FFmpeg and ensure both `ffmpeg` and `ffprobe` are accessible through your system PATH.
-
-
+Install FFmpeg and ensure `ffmpeg` and `ffprobe` are accessible through your system PATH.
 
 Start the AI service:
 
-
-
 ```powershell
-
 python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
-
 ```
 
-
-
-AI service documentation:
-
-
+FastAPI documentation:
 
 `http://127.0.0.1:8000/docs`
 
+### 4. Frontend Setup
 
-
-\### 3. Frontend Setup
-
-
-
-Open another terminal:
-
-
+Open another terminal from the project root:
 
 ```powershell
-
 cd frontend
-
 npm install
-
 ```
-
-
 
 Create a `.env` file inside `frontend`:
 
-
-
 ```env
-
-VITE\_API\_URL=http://localhost:5000/api
-
-VITE\_GOOGLE\_CLIENT\_ID=your\_google\_oauth\_client\_id
-
+VITE_API_URL=http://localhost:5000/api
+VITE_GOOGLE_CLIENT_ID=your_google_oauth_client_id
 ```
-
-
 
 Start the frontend:
 
-
-
 ```powershell
-
 npm run dev
-
 ```
-
-
 
 Open:
 
-
-
 `http://localhost:5173`
 
+---
 
-
-\## Running the Application
-
-
+## Running the Application
 
 Start the services in this order:
 
-
-
-1\. MongoDB must be accessible.
-
-2\. Ollama must be running with the required models available.
-
-3\. Start the backend on port 5000.
-
-4\. Start the AI service on port 8000.
-
-5\. Start the frontend on port 5173.
-
-
+1. Make sure MongoDB is accessible.
+2. Start Ollama with the required models.
+3. Start the Node.js backend.
+4. Start the FastAPI AI service.
+5. Start the React frontend.
 
 Keep each service running in its own terminal.
 
+---
 
+## API Services
 
-\## RAG and Knowledge-Based Interviews
+### Node.js Backend
 
+| Endpoint | Description |
+|---|---|
+| `GET /` | Backend health response |
+| `/api/users` | Authentication and user-related routes |
+| `/api/sessions` | Interview session routes |
 
+### FastAPI AI Service
 
-The knowledge-based interview workflow uses Retrieval-Augmented Generation.
+| Endpoint | Method | Description |
+|---|---|---|
+| `/generate-questions` | POST | Generate interview questions |
+| `/transcribe` | POST | Transcribe audio responses |
+| `/evaluate` | POST | Evaluate interview responses |
+| `/generate-followup` | POST | Generate adaptive follow-up questions |
+| `/ingest-pdf` | POST | Ingest PDF documents into the RAG knowledge base |
 
+For detailed request schemas, visit the FastAPI interactive documentation at `/docs`.
 
+---
 
-1\. A user uploads a PDF document.
+## Development Commands
 
-2\. The AI service extracts the document text.
-
-3\. The text is split into chunks for retrieval.
-
-4\. LangChain generates embeddings using `nomic-embed-text`.
-
-5\. ChromaDB stores the document embeddings and associated metadata.
-
-6\. Relevant chunks are retrieved when generating questions or evaluating responses.
-
-7\. Ollama uses the retrieved context to generate grounded responses.
-
-
-
-Current RAG configuration:
-
-
-
-\- Embedding model: `nomic-embed-text`
-
-\- Language model: `qwen2.5:3b`
-
-\- Chunk size: 1000
-
-\- Chunk overlap: 150
-
-\- Vector database: ChromaDB
-
-
-
-The ChromaDB persistence directory is configured in the AI service's RAG implementation. Update that configuration if you want to use a different storage location.
-
-
-
-\## API Services
-
-
-
-\*\*Backend\*\*
-
-
-
-\- `GET /` — Backend health response.
-
-\- `/api/users` — User authentication and user-related routes.
-
-\- `/api/sessions` — Interview session routes.
-
-
-
-\*\*AI Service\*\*
-
-
-
-\- `POST /generate-questions` — Generate interview questions.
-
-\- `POST /transcribe` — Transcribe audio.
-
-\- `POST /evaluate` — Evaluate an interview response.
-
-\- `POST /generate-followup` — Generate adaptive follow-up questions.
-
-\- `POST /ingest-pdf` — Ingest a PDF into the RAG knowledge base.
-
-
-
-For request schemas and additional details, refer to the FastAPI interactive documentation at `/docs`.
-
-
-
-\## Development Commands
-
-
-
-\*\*Frontend\*\*
-
-
+**Frontend**
 
 ```powershell
-
 npm run dev
-
 npm run build
-
 npm run preview
-
 npm run lint
-
 ```
 
-
-
-\*\*Backend\*\*
-
-
+**Backend**
 
 ```powershell
-
 npm run dev
-
 npm start
-
 ```
 
-
-
-\*\*AI Service\*\*
-
-
+**AI Service**
 
 ```powershell
-
 python -m uvicorn main:app --host 127.0.0.1 --port 8000 --reload
-
 ```
 
+---
 
+## Troubleshooting
 
-\## Troubleshooting
+| Problem | Possible Solution |
+|---|---|
+| Backend cannot connect to MongoDB | Verify `MONGO_URI`, database credentials, and Atlas network access. |
+| AI service cannot connect to Ollama | Ensure Ollama is running and the configured model is downloaded. |
+| AI service authentication fails | Verify that the shared API key matches in both services. |
+| Audio transcription fails | Check FFmpeg, FFprobe, and supported audio formats. |
+| Frontend cannot communicate with backend | Verify `VITE_API_URL`, backend availability, and CORS configuration. |
+| PDF ingestion fails | Check the AI service logs, PDF validity, and embedding model availability. |
 
+---
 
+## Security Considerations
 
-\*\*Backend cannot connect to MongoDB\*\*
+- Never commit `.env` files, API keys, database credentials, or OAuth secrets.
+- Use strong JWT secrets.
+- Keep backend and AI service credentials synchronized.
+- Configure CORS to allow only trusted frontend origins.
+- Validate uploaded files and restrict upload sizes.
+- Protect sensitive API endpoints with appropriate authentication.
 
-\- Verify `MONGO\_URI`.
+---
 
-\- Check MongoDB Atlas network access and database credentials.
+## Current Limitations
 
+- AI response quality depends on the selected language model.
+- AI inference latency depends on available hardware and model configuration.
+- ChromaDB uses persistent vector storage.
+- Production deployments require separate configuration for the frontend, backend, AI service, database, and model infrastructure.
 
+---
 
-\*\*AI service cannot connect to Ollama\*\*
+## Future Improvements
 
-\- Verify Ollama is running.
+- More language-model options.
+- Improved evaluation consistency and benchmarking.
+- Expanded interview analytics and performance tracking.
+- Additional interview customization.
+- Scalable AI inference infrastructure.
+- More programming languages and coding challenges.
 
-\- Check that the configured model is downloaded.
+---
 
-\- Verify the model name in `OLLAMA\_MODEL\_NAME`.
+## License
 
+No license has been specified yet. Please add an appropriate open-source license before distributing the project under an open-source license.
 
+---
 
-\*\*AI service authentication errors\*\*
-
-\- Ensure `AI\_SERVICE\_API\_KEY` matches in both backend and AI service configuration.
-
-
-
-\*\*Audio transcription fails\*\*
-
-\- Verify FFmpeg and FFprobe are installed and accessible through PATH.
-
-\- Check that the uploaded audio format is supported.
-
-
-
-\*\*Frontend cannot communicate with backend\*\*
-
-\- Verify `VITE\_API\_URL`.
-
-\- Ensure the backend is running on port 5000.
-
-\- Check the browser console for network and CORS errors.
-
-
-
-\*\*PDF ingestion or retrieval fails\*\*
-
-\- Check the AI service logs.
-
-\- Verify the PDF is valid and within the upload size limit.
-
-\- Ensure the embedding model is available in Ollama.
-
-
-
-\## Security Notes
-
-
-
-\- Never commit `.env` files, API keys, database credentials, or OAuth secrets.
-
-\- Use strong JWT secrets.
-
-\- Keep backend and AI service credentials synchronized.
-
-\- Restrict CORS origins appropriately before production deployment.
-
-\- Review API authentication and file-upload restrictions before exposing services publicly.
-
-
-
-\## Current Limitations
-
-
-
-\- The AI service relies on locally available Ollama models.
-
-\- AI response quality and latency depend on the selected model and available hardware.
-
-\- ChromaDB currently uses local persistent storage.
-
-\- Production deployment requires separate configuration for the frontend, backend, AI service, database, and model infrastructure.
-
-
-
-\## Future Improvements
-
-
-
-\- Production deployment and scalable AI inference.
-
-\- Improved evaluation consistency and benchmarking.
-
-\- More language-model options.
-
-\- Expanded interview analytics.
-
-\- Additional integrations and interview customization.
-
-
-
-\## License
-
-
-
-Add the appropriate license information before distributing this project.
+**Built with React, Node.js, Python, and AI.**
